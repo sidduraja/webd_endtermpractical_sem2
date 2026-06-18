@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; text-align: center; }
+        input { padding: 8px; font-size: 16px; width: 100px; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+
+    <h2>Factorial Calculator</h2>
+    <input type="number" id="num" oninput="showFactorial()">
+    <h3 id="res">Factorial is:  </h3>
+
+    <script>
+    function showFactorial() {
+        let n = parseInt(document.getElementById("num").value);
+        let g = document.getElementById("res");
+
+        if (isNaN(n) || n < 0) {
+            g.innerHTML = "Please enter a positive number";
+            return;
+        } 
+
+        let fact = 1;
+        for (let i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+
+        g.innerHTML = n + "! = " + fact;
+    }
+    </script>
+
+</body>
+</html>
